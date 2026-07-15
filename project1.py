@@ -10,7 +10,7 @@ Run with:
 """
 
 import pandas as pd
-import numpy as np 
+import numpy as np
 import streamlit as st
 import plotly.express as px
 from sklearn.linear_model import LinearRegression
@@ -146,7 +146,7 @@ with st.sidebar:
     )
     use_sample = st.checkbox("Use sample data instead", value=uploaded_file is None)
     st.markdown("---")
-    budget_limit = st.number_input("Monthly budget alert threshold ($)", min_value=0, value=1500)
+    budget_limit = st.number_input("Monthly budget alert threshold (₹)", min_value=0, value=1500)
 
 if uploaded_file is not None and not use_sample:
     raw_df = pd.read_csv(uploaded_file, parse_dates=["date"])
@@ -174,14 +174,14 @@ current_month_spend = expenses.loc[expenses["month"] == current_month, "amount"]
 monthly_totals = expenses.groupby("month")["amount"].sum().sort_index()
 predicted_next = predict_next_month(monthly_totals)
 
-col1.metric("Total Spent", f"${total_spent:,.2f}")
-col2.metric("Total Income", f"${total_income:,.2f}")
-col3.metric("This Month's Spend", f"${current_month_spend:,.2f}")
-col4.metric("Predicted Next Month", f"${predicted_next:,.2f}")
+col1.metric("Total Spent", f"₹{total_spent:,.2f}")
+col2.metric("Total Income", f"₹{total_income:,.2f}")
+col3.metric("This Month's Spend", f"₹{current_month_spend:,.2f}")
+col4.metric("Predicted Next Month", f"₹{predicted_next:,.2f}")
 
 if current_month_spend > budget_limit:
     st.warning(
-        f"⚠️ You've exceeded your budget threshold of ${budget_limit:,.2f} this month!"
+        f"⚠️ You've exceeded your budget threshold of ₹{budget_limit:,.2f} this month!"
     )
 
 st.markdown("---")
