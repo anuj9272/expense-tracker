@@ -10,7 +10,7 @@ Run with:
 """
 
 import pandas as pd
-import numpy as np
+import numpy as np 
 import streamlit as st
 import plotly.express as px
 from sklearn.linear_model import LinearRegression
